@@ -163,7 +163,10 @@ let openingRecords = [];
 let openingQuery = "";
 let openingOpenOnly = false;
 let openingSize = "";
-let openingCloudVersion = localStorage.getItem("autumnOpeningsRemoteVersion") || "";
+const openingPolicy = globalThis.OfferFlowOpeningPolicy;
+const OPENING_ROTATION_KEY = "offerflowOpeningRotationV1";
+let rotationMeta = {};
+try { rotationMeta = JSON.parse(localStorage.getItem(OPENING_ROTATION_KEY) || "{}") || {}; } catch { /* ignore old metadata */ }
 let activeBoardCategory = SECTORS.includes(localStorage.getItem(BOARD_CATEGORY_KEY))
   ? localStorage.getItem(BOARD_CATEGORY_KEY)
   : "互联网";
@@ -174,6 +177,7 @@ function esc(v) {
   return String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 function safeUrl(v) {
+  if (typeof v !== "string" || !v.trim()) return "";
   try {
     const url = new URL(String(v || ""), window.location.href);
     return ["http:", "https:"].includes(url.protocol) ? url.href : "";
@@ -183,7 +187,7 @@ function safeUrl(v) {
 function renderDashboard() {
   const offers = allOffers();
   const interviewing = offers.filter((o) => /面|面试/.test(offerMeta(o).stage)).length;
-  const openTargets = openingRecords.filter((o) => o.status === "open").length;
+  const openTargets = openingRecords.filter((o) => openingPolicy.recommendable(o)).length;
   const today = new Date();
   const start = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 6).getTime();
   const recentOffers = offers.filter((o) => {
@@ -347,7 +351,7 @@ function initMonth() {
 }
 /* 某天新增岗位（按 addedDate） */
 function newOpeningsOn(ds) {
-  return openingRecords.filter((o) => (o.addedDate || "").slice(0, 10) === ds);
+  return openingRecords.filter((o) => (openingPolicy.chinaDay(o.boardAddedAt) || o.addedDate || "").slice(0, 10) === ds);
 }
 /* 某天投递截止岗位（按 deadline） */
 function deadlineOpeningsOn(ds) {
@@ -378,7 +382,7 @@ function renderCalendarReminders() {
   const end = new Date(today); end.setDate(end.getDate() + 7);
   const upcoming = openingRecords.filter(o => {
     const date = new Date((o.deadline || "").slice(0, 10) + "T00:00:00");
-    return o.status !== "closed" && date >= today && date <= end;
+    return !["closed", "expired"].includes(openingPolicy.status(o)) && date >= today && date <= end;
   }).sort((a, b) => a.deadline.localeCompare(b.deadline));
   const label = document.createElement("div");
   label.textContent = upcoming.length ? "未来 7 天截止提醒（含今天）" : "未来 7 天暂无已知截止日期；未注明日期的岗位请以官网为准。";
@@ -540,11 +544,18 @@ function inferCompanySize(company, explicit = "") {
 }
 function mkOpening(f = {}) {
   const sector = f.sector === "消费电子出海" ? "消费电子/出海" : (f.sector || "");
-  return { id: f.id || uid(), company: f.company || "", post: f.post || "", sector, company_size: inferCompanySize(f.company, f.company_size), base: f.base || "", status: f.status === "open" ? "open" : "soon", channel: f.channel || "", link: f.link || "", apply_limit: f.apply_limit || "", reason: f.reason || "", userAdded: !!f.userAdded, isNew: !!f.isNew, isDaily: !!f.isDaily, addedDate: f.addedDate || "", deadline: f.deadline || "" };
+  return {
+    id: f.id || uid(), company: f.company || "", post: f.post || "", sector,
+    company_size: inferCompanySize(f.company, f.company_size), base: f.base || "", status: openingPolicy.normalizeStatus(f.status),
+    channel: f.channel || "", link: f.link || "", apply_limit: f.apply_limit || "", reason: f.reason || "",
+    userAdded: !!f.userAdded, isDaily: !!f.isDaily, addedDate: f.addedDate || "", boardAddedAt: f.boardAddedAt || "",
+    deadline: f.deadline || "", deadlineNote: f.deadlineNote || "", officialApplyUrl: f.officialApplyUrl || "",
+    source_url: f.source_url || "", verificationStatus: f.verificationStatus || "",
+    lastVerifiedAt: f.lastVerifiedAt || "", verificationNote: f.verificationNote || "",
+  };
 }
 /* 远程岗位数据地址：与页面同目录的 openings.json（GitHub Pages 上可直接访问） */
 const OPENINGS_URL = "./openings.json";
-const OPENING_REMOTE_VER_KEY = "autumnOpeningsRemoteVersion";
 function loadOpenings() {
   const raw = localStorage.getItem(OPENING_KEY);
   const ver = localStorage.getItem(OPENING_VER_KEY);
@@ -570,30 +581,27 @@ async function fetchRemoteOpenings() {
     const data = await res.json();
     const remote = Array.isArray(data.openings) ? data.openings : (Array.isArray(data) ? data : null);
     if (!remote) return;
-    // 远程今日推荐集合（isDaily）
-    const dailyKeys = new Set(remote.filter((r) => r && r.isDaily).map(openingKey));
     const existMap = new Map(openingRecords.map((o) => [openingKey(o), o]));
-    let added = 0;
+    openingRecords.forEach((o) => { o.isDaily = false; });
     remote.forEach((r) => {
       if (!r || !r.company || !r.post) return;
       const k = openingKey(r);
-      if (existMap.has(k)) {
-        // 已有：用云端核验结果刷新岗位字段，同时保留本地 id 与用户标记
-        const local = existMap.get(k);
-        const fresh = mkOpening({ ...local, ...r, id: local.id, userAdded: local.userAdded, isNew: local.isNew, isDaily: dailyKeys.has(k) });
-        Object.assign(local, fresh);
-        return;
+      const local = existMap.get(k);
+      if (local?.userAdded) return;
+      if (local) {
+        Object.assign(local, mkOpening({ ...local, ...r, id: local.id, userAdded: false,
+          isDaily: !!r.isDaily }));
+      } else {
+        const rec = mkOpening(r);
+        openingRecords.push(rec);
+        existMap.set(k, rec);
       }
-      const rec = mkOpening({ ...r, isNew: true, isDaily: dailyKeys.has(k) });
-      openingRecords.push(rec);
-      existMap.set(k, rec);
-      added++;
     });
-    // 今日推荐置顶（保留其余顺序，历史全部保留）
-    openingRecords.sort((a, b) => (b.isDaily ? 1 : 0) - (a.isDaily ? 1 : 0));
-    const remoteVer = data.version || data.updatedAt || String(remote.length);
-    openingCloudVersion = remoteVer;
-    localStorage.setItem(OPENING_REMOTE_VER_KEY, remoteVer);
+    rotationMeta = {
+      at: data.rotatedAt || (["rotate", "candidates+rotate"].includes(data.source) ? data.updatedAt : "") || "",
+      newKeys: Array.isArray(data.newKeys) ? data.newKeys : null,
+    };
+    localStorage.setItem(OPENING_ROTATION_KEY, JSON.stringify(rotationMeta));
     saveOpenings(); renderOpenings(); renderCalendar();
   } catch (e) {
     /* 离线或本地直接打开 file:// 时 fetch 可能失败，忽略，继续用本地数据 */
@@ -607,7 +615,6 @@ async function resetOpenings() {
   localStorage.setItem(OPENING_VER_KEY, OPENING_SEED_VERSION);
   renderOpenings();
   // 再尝试拉取云端最新（成功会覆盖为最新推荐）
-  localStorage.removeItem(OPENING_REMOTE_VER_KEY);
   await fetchRemoteOpenings();
 }
 /*
@@ -626,31 +633,54 @@ async function pullLatestOpenings() {
     added++;
   });
   if (added > 0) { saveOpenings(); renderOpenings(); }
-  localStorage.removeItem(OPENING_REMOTE_VER_KEY);
   await fetchRemoteOpenings();
+}
+const openingStatusLabels = { open: "记录开放", soon: "即将开放", closed: "已关闭", expired: "已过期", unknown: "待核验" };
+function openingTimeLabel(value) {
+  if (!value || !Number.isFinite(Date.parse(value))) return "";
+  return new Intl.DateTimeFormat("zh-CN", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit",
+    day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(value));
 }
 function renderOpenings() {
   const list = $("openingList"), empty = $("openingEmpty");
   const total = openingRecords.length;
-  const open = openingRecords.filter((o) => o.status === "open").length;
+  const day = openingPolicy.chinaDay();
+  const open = openingRecords.filter((o) => openingPolicy.recommendable(o, day)).length;
+  const isRotationDay = !!rotationMeta.at && openingPolicy.chinaDay(rotationMeta.at) === day;
+  const isRecommended = (o) => isRotationDay && o.isDaily && openingPolicy.recommendable(o, day);
+  const newKeys = new Set(rotationMeta.newKeys || []);
   const q = openingQuery.trim().toLocaleLowerCase("zh-CN");
   const visible = openingRecords.filter((o) => {
-    if (openingOpenOnly && o.status !== "open") return false;
+    if (openingOpenOnly && !openingPolicy.recommendable(o, day)) return false;
     if (openingSize && companyCategory(o.company, o.sector, o.company_size) !== openingSize) return false;
     if (!q) return true;
     return [o.company, o.post, o.sector, o.company_size, o.base, o.channel].some((v) => String(v || "").toLocaleLowerCase("zh-CN").includes(q));
   });
-  const cloudMeta = openingCloudVersion ? ` · 云端更新 ${String(openingCloudVersion).slice(0, 10)}` : " · 等待云端同步";
+  visible.sort((a, b) => Number(isRecommended(b)) - Number(isRecommended(a)));
+  const officialCheck = openingRecords.map(openingPolicy.officialVerified).filter(Boolean)
+    .sort((a, b) => Date.parse(b) - Date.parse(a))[0];
+  const lastRotation = openingTimeLabel(rotationMeta.at);
+  const lastOfficial = openingTimeLabel(officialCheck);
+  const additions = lastRotation && Array.isArray(rotationMeta.newKeys) ? " · 该日新增入库 " + newKeys.size + " 个" : "";
   $("openingsMeta").textContent = (visible.length === total
-    ? `共 ${total} 个目标 · 已开放 ${open} · 即将开放 ${total - open}`
-    : `找到 ${visible.length} 个岗位 · 目标池共 ${total} 个`) + cloudMeta;
+    ? "共 " + total + " 个岗位（含历史）· 记录开放 " + open + " 个"
+    : "找到 " + visible.length + " 个岗位 · 岗位库共 " + total + " 个")
+    + " · 轮换时间 " + (lastRotation || "未同步") + additions
+    + " · 最近官网核验 " + (lastOfficial || "暂无记录") + "（北京时间）";
   list.innerHTML = "";
   if (!visible.length) { empty.textContent = total ? "没有符合条件的岗位，试试其他关键词。" : "暂无岗位，点“新增岗位”添加，或“拉取最新岗位”。"; empty.classList.remove("hidden"); renderDashboard(); return; }
   empty.classList.add("hidden");
   visible.forEach((it, i) => {
     const card = document.createElement("article"); card.className = "opening-card";
-    const label = it.status === "open" ? "已开放" : "即将开放";
-    const url = safeUrl(it.link);
+    const state = openingPolicy.status(it, day);
+    const label = openingStatusLabels[state];
+    const historical = state === "closed" || state === "expired";
+    const url = historical ? "" : safeUrl(it.officialApplyUrl || it.link);
+    const verificationAt = openingTimeLabel(openingPolicy.verifiedDate(it));
+    const verificationLabel = openingPolicy.officialVerified(it) ? "官网核验时间" : it.verificationStatus === "announcement_verified" ? "公告核验时间" : "最近检查时间";
+    const sourceUrl = safeUrl(it.source_url);
+    const evidence = sourceUrl ? '<a href="' + esc(sourceUrl) + '" target="_blank" rel="noopener noreferrer">查看来源</a>' : "";
+    const evidenceLine = [verificationAt ? verificationLabel + " " + esc(verificationAt) : "暂无核验记录", evidence].filter(Boolean).join(" ｜ ");
     const link = url ? `<a class="btn btn-primary btn-sm" href="${esc(url)}" target="_blank" rel="noopener noreferrer">投递</a>` : "";
     card.innerHTML = `
       <div class="opening-index">${i + 1}</div>
@@ -658,17 +688,18 @@ function renderOpenings() {
         <div class="opening-title-row">
           <span class="opening-company">${esc(it.company)}</span>
           <span class="opening-post">${esc(it.post)}</span>
-          <span class="badge ${it.status}">${label}</span>
-          ${it.isDaily ? `<span class="badge daily">今日</span>` : ""}
-          ${it.isNew ? `<span class="badge new">新</span>` : ""}
+          <span class="badge ${["open", "soon"].includes(state) ? state : "sector"}">${label}</span>
+          ${isRecommended(it) ? `<span class="badge daily">轮换推荐</span>` : ""}
+          ${isRotationDay && !historical && newKeys.has(openingKey(it)) ? `<span class="badge new">新入库</span>` : ""}
           <span class="badge sector">${esc(it.company_size)}</span>
           ${it.sector ? `<span class="badge sector">${esc(it.sector)}</span>` : ""}
         </div>
         <div class="opening-meta">${it.base ? "📍 " + esc(it.base) : ""}${it.channel ? " ｜ " + esc(it.channel) : ""}</div>
+        <div class="opening-meta">${evidenceLine}${it.deadline || it.deadlineNote ? " ｜ 截止：" + esc(it.deadline || it.deadlineNote) : ""}</div>
         ${it.apply_limit ? `<div class="opening-limit">🎯 投递次数：${esc(it.apply_limit)}</div>` : ""}
         ${it.reason ? `<div class="opening-reason">${esc(it.reason)}</div>` : ""}
       </div>
-      <div class="opening-actions">${link}<button type="button" class="btn btn-ghost btn-sm track-opening" data-id="${esc(it.id)}">加入投递</button><button type="button" class="btn btn-outline danger btn-sm del-opening" data-id="${esc(it.id)}">删除</button></div>`;
+      <div class="opening-actions">${link}${historical ? "" : `<button type="button" class="btn btn-ghost btn-sm track-opening" data-id="${esc(it.id)}">加入投递</button>`}<button type="button" class="btn btn-outline danger btn-sm del-opening" data-id="${esc(it.id)}">删除</button></div>`;
     list.appendChild(card);
   });
   renderDashboard();

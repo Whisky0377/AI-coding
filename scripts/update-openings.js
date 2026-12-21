@@ -1,88 +1,61 @@
 #!/usr/bin/env node
-/*
- * Daily openings updater (run by GitHub Actions).
- *
- * Behaviour:
- *  1) Merge candidates.json into openings.json (dedup by company+post).
- *     Existing jobs are refreshed from the verified candidate source; history is retained.
- *  2) Pick 10 "today" jobs by daily rotation over the whole pool, mark them isDaily=true
- *     and move them to the FRONT so the newest 10 stay on top; all others kept below.
- *  3) Refresh version/updatedAt so the web page knows there is an update.
- *
- * GitHub Actions cannot run SmartWork web search, so it only rotates/merges verified data.
- * The SmartWork local task keeps appending fresh verified jobs into candidates.json.
- */
-
-const fs = require("fs");
-const path = require("path");
-
+/* Merge the candidate feed and rotate eligible roles without removing history. */
+"use strict";
+const fs = require("node:fs");
+const path = require("node:path");
+const rules = require("../opening-policy.js");
 const ROOT = path.resolve(__dirname, "..");
-const OPENINGS = path.join(ROOT, "openings.json");
-const CANDIDATES = path.join(ROOT, "candidates.json");
 const DAILY_COUNT = 10;
 
 function readJson(file, fallback) {
-  try { return JSON.parse(fs.readFileSync(file, "utf8")); } catch { return fallback; }
+  if (!fs.existsSync(file)) return fallback;
+  return JSON.parse(fs.readFileSync(file, "utf8"));
 }
-function keyOf(o) { return `${(o.company || "").trim()}|${(o.post || "").trim()}`; }
-function today() {
-  const d = new Date();
-  const p = (n) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+function refresh(current, candidates, now = new Date()) {
+  const day = rules.chinaDay(now);
+  const rotatedAt = now.toISOString();
+  const openings = (Array.isArray(current.openings) ? current.openings : []).map((o) => ({ ...o }));
+  const existing = new Map(openings.map((o) => [rules.keyOf(o), o]));
+  // Preserve additions identified by an earlier same-day run of the workflow.
+  const added = new Set(current.version === day && Array.isArray(current.newKeys)
+    ? current.newKeys.filter((k) => existing.has(k)) : []);
+  for (const c of Array.isArray(candidates?.openings) ? candidates.openings : []) {
+    if (!c?.company || !c?.post) continue;
+    const key = rules.keyOf(c);
+    const prev = existing.get(key);
+    if (!prev) {
+      const entry = { ...c, boardAddedAt: rotatedAt }; // local discovery, not employer publication
+      openings.push(entry);
+      existing.set(key, entry);
+      added.add(key);
+      continue;
+    }
+    const previousCheck = rules.verifiedDate(prev);
+    const incomingCheck = rules.verifiedDate(c);
+    const isTerminal = ["closed", "expired"].includes(rules.normalizeStatus(prev.status));
+    if ((previousCheck && (!incomingCheck || Date.parse(incomingCheck) < Date.parse(previousCheck))) ||
+        (isTerminal && c.status === "open" && (!rules.officialVerified(c) ||
+          (previousCheck && Date.parse(incomingCheck) <= Date.parse(previousCheck))))) continue;
+    const { boardAddedAt, id } = prev;
+    Object.assign(prev, c);
+    if (boardAddedAt) prev.boardAddedAt = boardAddedAt;
+    if (id) prev.id = id;
+  }
+  openings.forEach((o) => { delete o.isDaily; delete o.isNew; });
+  const pool = openings.filter((o) => rules.recommendable(o, day));
+  const dayIndex = Math.floor(Date.parse(day + "T00:00:00Z") / 86400000);
+  for (let i = 0; i < Math.min(DAILY_COUNT, pool.length); i++) {
+    pool[(dayIndex * DAILY_COUNT + i) % pool.length].isDaily = true;
+  }
+  return { ...current, version: day, updatedAt: rotatedAt, rotatedAt,
+    grad_year: current.grad_year || "2027", dailyCount: Math.min(DAILY_COUNT, pool.length),
+    source: added.size ? "candidates+rotate" : "rotate", newCount: added.size, newKeys: [...added], openings };
 }
-// days since epoch, used to rotate the daily window deterministically
-function dayIndex() { return Math.floor(Date.now() / 86400000); }
-
 function main() {
-  const current = readJson(OPENINGS, { openings: [] });
-  let openings = Array.isArray(current.openings) ? current.openings : [];
-
-  // 1) merge candidates and refresh existing records from the verified source
-  const candidates = readJson(CANDIDATES, null);
-  let added = 0;
-  if (candidates && Array.isArray(candidates.openings)) {
-    const existing = new Map(openings.map((o) => [keyOf(o), o]));
-    for (const c of candidates.openings) {
-      if (!c || !c.company || !c.post) continue;
-      const key = keyOf(c);
-      if (existing.has(key)) {
-        Object.assign(existing.get(key), c);
-        continue;
-      }
-      openings.push(c);
-      existing.set(key, c);
-      added++;
-    }
-  }
-
-  // clear previous daily flags
-  openings.forEach((o) => { delete o.isDaily; });
-
-  // 2) rotate a window of DAILY_COUNT across the pool by day
-  const n = openings.length;
-  const picks = [];
-  if (n > 0) {
-    const start = (dayIndex() * DAILY_COUNT) % n;
-    for (let i = 0; i < Math.min(DAILY_COUNT, n); i++) {
-      picks.push(openings[(start + i) % n]);
-    }
-  }
-  const pickKeys = new Set(picks.map(keyOf));
-  picks.forEach((o) => { o.isDaily = true; });
-  const rest = openings.filter((o) => !pickKeys.has(keyOf(o)));
-  const reordered = [...picks, ...rest];
-
-  const out = {
-    version: today(),
-    updatedAt: new Date().toISOString(),
-    grad_year: "2027",
-    dailyCount: picks.length,
-    source: added > 0 ? "candidates+rotate" : "rotate",
-    openings: reordered,
-  };
-
-  fs.writeFileSync(OPENINGS, JSON.stringify(out, null, 2) + "\n", "utf8");
-  console.log(`openings.json: total=${reordered.length}, newlyAdded=${added}, dailyTop=${picks.length}, version=${out.version}`);
+  const target = path.join(ROOT, "openings.json");
+  const out = refresh(readJson(target, { openings: [] }), readJson(path.join(ROOT, "candidates.json"), null));
+  fs.writeFileSync(target, JSON.stringify(out, null, 2) + "\n", "utf8");
+  console.log("openings.json:", { total: out.openings.length, newlyAdded: out.newCount, rotation: out.dailyCount });
 }
-
-main();
+if (require.main === module) main();
+module.exports = { refresh };

@@ -407,7 +407,7 @@
         <article class="metric"><span class="metric-label">累计投递</span><strong class="metric-value" id="metricOffers">0</strong><span class="metric-note" id="metricOffersNote">开始记录第一份申请</span></article>
         <article class="metric interview"><span class="metric-label">面试进程</span><strong class="metric-value" id="metricInterviews">0</strong><span class="metric-note">正在面试阶段</span></article>
         <article class="metric deadline"><span class="metric-label">近 7 天投递</span><strong class="metric-value" id="metricRecentOffers">0</strong><span class="metric-note" id="metricRecentNote">还没有投递记录</span></article>
-        <article class="metric open"><span class="metric-label">可投岗位</span><strong class="metric-value" id="metricOpenings">0</strong><span class="metric-note">目标池中已开放</span></article>
+        <article class="metric open"><span class="metric-label">记录开放</span><strong class="metric-value" id="metricOpenings">0</strong><span class="metric-note">按岗位记录统计</span></article>
       </section>
 
       <section class="grid-top" id="openings">
@@ -455,7 +455,7 @@
             <div class="openings-toolbar">
               <input class="opening-search" id="openingSearch" type="search" placeholder="搜索公司、岗位、地点或行业" aria-label="搜索校招岗位" />
               <select class="opening-size-filter" id="openingSizeFilter" aria-label="按企业类型筛选"><option value="">全部企业</option><option value="互联网">互联网</option><option value="国企">国企</option><option value="外企">外企</option></select>
-              <label class="toggle-control"><input type="checkbox" id="openOnlyToggle" /> 仅看已开放</label>
+              <label class="toggle-control"><input type="checkbox" id="openOnlyToggle" /> 仅看记录开放</label>
               <button type="button" class="btn btn-quiet btn-sm" id="resetOpeningsBtn">拉取最新岗位</button>
             </div>
             <div class="panel-sub" id="openingsMeta" aria-live="polite"></div>
@@ -694,7 +694,8 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="./config.js?v=20260828"></script>
-    <script src="./job-board.js?v=20260911-3"></script>
+    <script src="./opening-policy.js?v=20261221"></script>
+    <script src="./job-board.js?v=20261221"></script>
     <script src="./interview-resources.js?v=20260911-1"></script>
   </body>
 </html>

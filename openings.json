@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-20",
-  "updatedAt": "2026-12-20T05:59:54.655Z",
+  "version": "2026-12-21",
+  "updatedAt": "2026-12-21T06:19:51.699Z",
   "grad_year": "2027",
   "dailyCount": 10,
   "source": "rotate",
@@ -44,8 +44,7 @@
         "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
       },
       "applicationEntrySource": "https://career.nankai.edu.cn/correcruit/content/id/116782.html",
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
-      "isDaily": true
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
     },
     {
       "company": "字节跳动",
@@ -83,8 +82,7 @@
         "checkedAt": "2026-09-30T06:42:18Z",
         "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
       },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
-      "isDaily": true
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
     },
     {
       "company": "字节跳动",
@@ -122,8 +120,7 @@
         "checkedAt": "2026-09-30T06:42:18Z",
         "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
       },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
-      "isDaily": true
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
     },
     {
       "company": "阿里巴巴",
@@ -164,8 +161,7 @@
         "checkedAt": "2026-09-30T06:42:18Z",
         "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
       },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
-      "isDaily": true
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
     },
     {
       "company": "阿里国际 AIDC",
@@ -206,8 +202,7 @@
         "checkedAt": "2026-09-30T06:42:18Z",
         "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
       },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
-      "isDaily": true
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
     },
     {
       "company": "马上消费金融",
@@ -249,8 +244,7 @@
         "checkedAt": "2026-09-30T06:42:18Z",
         "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
       },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
-      "isDaily": true
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
     },
     {
       "company": "海尔消费金融",
@@ -292,8 +286,7 @@
         "checkedAt": "2026-09-30T06:42:18Z",
         "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
       },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
-      "isDaily": true
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
     },
     {
       "company": "美团",
@@ -332,8 +325,7 @@
         "checkedAt": "2026-09-30T06:42:18Z",
         "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
       },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
-      "isDaily": true
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
     },
     {
       "company": "哈银消费金融",
@@ -365,8 +357,7 @@
           "link"
         ],
         "note": "字段完整性审计；未知信息留空。"
-      },
-      "isDaily": true
+      }
     },
     {
       "company": "京东科技 / 京东金融",
@@ -408,8 +399,7 @@
         "checkedAt": "2026-09-30T06:42:18Z",
         "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
       },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
-      "isDaily": true
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
     },
     {
       "company": "快手",
@@ -2350,7 +2340,8 @@
         "checkedAt": "2026-09-30T06:42:18Z",
         "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
       },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
+      "isDaily": true
     },
     {
       "company": "OPPO",
@@ -2388,7 +2379,8 @@
         "checkedAt": "2026-09-30T06:42:18Z",
         "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
       },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
+      "isDaily": true
     },
     {
       "company": "石犀科技&众云网",
@@ -2473,7 +2465,8 @@
         "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
       },
       "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
-      "verificationNote": "2026-09-27入口复查：页面标题为Index of Template Application，无法核实招聘信息。未确认关闭，保留历史状态，待寻找官方有效入口。"
+      "verificationNote": "2026-09-27入口复查：页面标题为Index of Template Application，无法核实招聘信息。未确认关闭，保留历史状态，待寻找官方有效入口。",
+      "isDaily": true
     },
     {
       "company": "联想 Lenovo",
@@ -2550,7 +2543,8 @@
         "checkedAt": "2026-09-30T06:42:18Z",
         "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
       },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
+      "isDaily": true
     },
     {
       "company": "慧策（掌上先机）",
@@ -2592,7 +2586,8 @@
         "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
       },
       "lastVerifiedAt": "2026-09-23T15:46:57Z",
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
+      "isDaily": true
     },
     {
       "company": "中国电信北京公司",
@@ -2630,7 +2625,8 @@
         "checkedAt": "2026-09-30T06:42:18Z",
         "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
       },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
+      "isDaily": true
     },
     {
       "company": "拓竹科技 Bambu Lab",
@@ -2711,7 +2707,8 @@
         "checkedAt": "2026-09-30T06:42:18Z",
         "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
       },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
+      "isDaily": true
     },
     {
       "company": "小米",
@@ -2750,7 +2747,8 @@
         "checkedAt": "2026-09-30T06:42:18Z",
         "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
       },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
+      "isDaily": true
     },
     {
       "company": "贝壳找房",
@@ -2789,7 +2787,8 @@
         "checkedAt": "2026-09-30T06:42:18Z",
         "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
       },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
+      "isDaily": true
     },
     {
       "company": "米哈游 miHoYo",
@@ -2828,7 +2827,8 @@
         "checkedAt": "2026-09-30T06:42:18Z",
         "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
       },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
+      "isDaily": true
     },
     {
       "company": "传音控股 Transsion",
@@ -4409,5 +4409,8 @@
       },
       "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
     }
-  ]
+  ],
+  "rotatedAt": "2026-12-21T06:19:51.699Z",
+  "newCount": 0,
+  "newKeys": []
 }
