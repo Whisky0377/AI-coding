@@ -1,10 +1,414 @@
 {
-  "version": "2026-12-23",
-  "updatedAt": "2026-12-23T06:59:14.586Z",
+  "version": "2026-12-24",
+  "updatedAt": "2026-12-24T07:13:46.595Z",
   "grad_year": "2027",
   "dailyCount": 10,
   "source": "rotate",
   "openings": [
+    {
+      "company": "OPPO",
+      "post": "海外运营 / 用户运营（销售服务类）",
+      "sector": "消费电子出海",
+      "base": "深圳/东莞/西安/海外",
+      "status": "open",
+      "channel": "OPPO 2027届校园招聘官网",
+      "link": "https://careers.oppo.com/university/oppo/campus",
+      "apply_limit": "每人最多申请2个岗位（以官网为准），招满即止",
+      "reason": "27届全球校招进行中；OPPO在拉美/西语区有成熟出海业务，海外/用户运营岗与西语语言+运营背景强匹配，广告投放与信用卡产品运营经验可迁移到市场与用户增长。",
+      "addedDate": "2026-08-15",
+      "deadline": "",
+      "linkCheck": {
+        "checkedAt": "2026-09-30T06:42:18Z",
+        "httpStatus": 200,
+        "note": "仅入口响应及标题检查，未登录或提交。"
+      },
+      "company_size": "大厂",
+      "publishedDate": "",
+      "verificationStatus": "pending_content_review",
+      "fieldAudit": {
+        "checkedAt": "2026-10-27T08:51:38.601Z",
+        "missingFields": [
+          "publishedDate",
+          "deadline"
+        ],
+        "note": "字段完整性审计；未知信息留空。"
+      },
+      "linkAttempt": {
+        "url": "https://careers.oppo.com/university/oppo/campus",
+        "title": "OPPO招聘 - 加入我们 join us",
+        "status": 200,
+        "error": null,
+        "checkedAt": "2026-09-30T06:42:18Z",
+        "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
+      },
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
+      "isDaily": true
+    },
+    {
+      "company": "石头科技 Roborock",
+      "post": "海外市场运营 / 电商运营",
+      "sector": "消费电子/出海",
+      "base": "北京",
+      "status": "soon",
+      "channel": "官网校招",
+      "link": "https://roborock.zhiye.com",
+      "apply_limit": "以官网为准",
+      "reason": "AWE/CES明星企业，欧洲+拉美扩张，西语区运营需求上升。",
+      "addedDate": "2026-08-13",
+      "deadline": "",
+      "linkCheck": {
+        "checkedAt": "2026-09-30T06:42:18Z",
+        "httpStatus": 200,
+        "note": "仅入口响应及标题检查，未登录或提交。"
+      },
+      "company_size": "",
+      "publishedDate": "",
+      "verificationStatus": "pending_content_review",
+      "fieldAudit": {
+        "checkedAt": "2026-10-27T08:51:38.601Z",
+        "missingFields": [
+          "company_size",
+          "publishedDate",
+          "deadline"
+        ],
+        "note": "字段完整性审计；未知信息留空。"
+      },
+      "linkAttempt": {
+        "url": "https://roborock.zhiye.com",
+        "title": "石头科技招聘",
+        "status": 200,
+        "error": null,
+        "checkedAt": "2026-09-30T06:42:18Z",
+        "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
+      },
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
+      "isDaily": true
+    },
+    {
+      "company": "科沃斯 Ecovacs",
+      "post": "海外区域运营（欧洲/拉美）",
+      "sector": "消费电子/出海",
+      "base": "苏州",
+      "status": "soon",
+      "channel": "官网校招",
+      "link": "https://ecovacs.zhiye.com",
+      "apply_limit": "一般限报1-2个岗位（以公告为准）",
+      "reason": "扫地机出海头部，多语种区域运营，产品运营实习可迁移，双非友好。",
+      "addedDate": "2026-08-13",
+      "deadline": "",
+      "linkCheck": {
+        "checkedAt": "2026-09-17T09:42:29Z",
+        "httpStatus": 200,
+        "finalUrl": "https://ecovacs.zhiye.com/404?errorpath=%2f",
+        "error": "content_not_found",
+        "note": "仅检查入口响应和错误页面；不等于逐岗JD、届别、专业及剩余名额均核验。"
+      },
+      "company_size": "",
+      "publishedDate": "",
+      "verificationStatus": "pending_content_review",
+      "fieldAudit": {
+        "checkedAt": "2026-10-27T08:51:38.601Z",
+        "missingFields": [
+          "company_size",
+          "publishedDate",
+          "deadline"
+        ],
+        "note": "字段完整性审计；未知信息留空。"
+      },
+      "verificationNote": "2026-09-27入口复查：Not Found。未确认关闭，保留历史状态，待寻找官方有效入口。",
+      "linkAttempt": {
+        "url": "https://ecovacs.zhiye.com",
+        "title": "Not Found",
+        "status": 200,
+        "error": "error_or_challenge",
+        "checkedAt": "2026-09-30T06:42:18Z",
+        "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
+      },
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
+      "isDaily": true
+    },
+    {
+      "company": "宝洁 P&G",
+      "post": "品牌管理 / 市场运营管培生",
+      "sector": "快消/零售",
+      "base": "广州/上海",
+      "status": "open",
+      "channel": "宝洁校园招聘官网",
+      "link": "https://www.pgcareers.com",
+      "apply_limit": "以官网为准",
+      "reason": "顶级快消管培，不卡专业、看重英语与逻辑，品牌/市场运营与你广告投放经历对口，福利与晋升行业标杆。",
+      "addedDate": "2026-08-13",
+      "deadline": "",
+      "linkCheck": {
+        "checkedAt": "2026-09-30T06:42:18Z",
+        "httpStatus": 200,
+        "note": "仅入口响应及标题检查，未登录或提交。"
+      },
+      "company_size": "",
+      "publishedDate": "",
+      "verificationStatus": "pending_content_review",
+      "fieldAudit": {
+        "checkedAt": "2026-10-27T08:51:38.601Z",
+        "missingFields": [
+          "company_size",
+          "publishedDate",
+          "deadline"
+        ],
+        "note": "字段完整性审计；未知信息留空。"
+      },
+      "linkAttempt": {
+        "url": "https://www.pgcareers.com",
+        "title": "Global Careers at Procter &amp; Gamble | P&amp;G Careers",
+        "status": 200,
+        "error": null,
+        "checkedAt": "2026-09-30T06:42:18Z",
+        "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
+      },
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
+      "isDaily": true
+    },
+    {
+      "company": "联合利华 Unilever",
+      "post": "UFLP 管培生（市场/客户发展）",
+      "sector": "快消/零售",
+      "base": "上海",
+      "status": "open",
+      "channel": "联合利华校园招聘官网",
+      "link": "https://careers.unilever.com",
+      "apply_limit": "以官网为准",
+      "reason": "UFLP 全球轮岗管培，年薪高、成长快；市场/渠道运营方向，双非有机会，英语好加分。",
+      "addedDate": "2026-08-13",
+      "deadline": "",
+      "linkCheck": {
+        "checkedAt": "2026-09-17T09:42:29Z",
+        "httpStatus": 200,
+        "finalUrl": "https://careers.unilever.com/en",
+        "error": null,
+        "note": "仅检查入口响应和错误页面；不等于逐岗JD、届别、专业及剩余名额均核验。"
+      },
+      "company_size": "",
+      "publishedDate": "",
+      "verificationStatus": "pending_content_review",
+      "fieldAudit": {
+        "checkedAt": "2026-10-27T08:51:38.601Z",
+        "missingFields": [
+          "company_size",
+          "publishedDate",
+          "deadline"
+        ],
+        "note": "字段完整性审计；未知信息留空。"
+      },
+      "linkAttempt": {
+        "url": "https://careers.unilever.com",
+        "error": "request_failed",
+        "checkedAt": "2026-09-30T06:42:18Z",
+        "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
+      },
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
+      "isDaily": true
+    },
+    {
+      "company": "网易游戏（互娱）",
+      "post": "游戏运营 / 市场 / 用户运营",
+      "sector": "游戏",
+      "base": "广州/杭州/上海",
+      "status": "open",
+      "channel": "网易游戏校园招聘官网",
+      "link": "https://game.campus.163.com",
+      "apply_limit": "以官网为准",
+      "addedDate": "2026-08-17",
+      "deadline": "",
+      "reason": "27届7/21启动，运营/市场/产品类年薪20-28万+房补餐补，福利极好；社区/发行运营方法论通用，广告投放经验可迁移。",
+      "linkCheck": {
+        "checkedAt": "2026-09-30T06:42:18Z",
+        "httpStatus": 200,
+        "note": "仅入口响应及标题检查，未登录或提交。"
+      },
+      "company_size": "",
+      "publishedDate": "",
+      "verificationStatus": "pending_content_review",
+      "fieldAudit": {
+        "checkedAt": "2026-10-27T08:51:38.601Z",
+        "missingFields": [
+          "company_size",
+          "publishedDate",
+          "deadline"
+        ],
+        "note": "字段完整性审计；未知信息留空。"
+      },
+      "linkAttempt": {
+        "url": "https://game.campus.163.com",
+        "title": "网易互娱校招官网",
+        "status": 200,
+        "error": null,
+        "checkedAt": "2026-09-30T06:42:18Z",
+        "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
+      },
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
+      "isDaily": true
+    },
+    {
+      "company": "中国银行数字资产运营中心",
+      "post": "数据分析岗位",
+      "sector": "金融科技/支付",
+      "company_size": "大厂",
+      "base": "北京",
+      "status": "open",
+      "channel": "中国银行2027全球校园招聘",
+      "link": "https://campus.chinahr.com/pages/2027-boc",
+      "apply_limit": "最多5岗、平行志愿；北京/上海/广东/深圳等境内一级或直属分行可报1-2岗，其他一级机构1岗",
+      "reason": "岗位负责集团数据运营、分析与应用，数字经济硕士和金融产品运营经历高度贴合；建议突出指标体系、用户洞察和业务转化。",
+      "addedDate": "2026-09-04",
+      "deadline": "2026-10-09",
+      "linkCheck": {
+        "checkedAt": "2026-09-30T06:42:18Z",
+        "httpStatus": 200,
+        "note": "仅入口响应及标题检查，未登录或提交。"
+      },
+      "source_url": "https://www.bankofchina.com/aboutboc/bi4/202609/t20260903_25689311.html",
+      "publishedDate": "2026-09-03",
+      "lastVerifiedAt": "2026-09-30T06:42:18Z",
+      "verificationStatus": "announcement_verified",
+      "verificationNote": "本次重新读取官方或高校2027招聘公告，核对岗位方向、要求及投递入口；动态细分JD、剩余名额及专业最终审核未登录确认。",
+      "fieldAudit": {
+        "checkedAt": "2026-10-27T08:51:38.601Z",
+        "missingFields": [],
+        "note": "字段完整性审计；未知信息留空。"
+      },
+      "linkAttempt": {
+        "url": "https://campus.chinahr.com/pages/2027-boc",
+        "title": "",
+        "status": 200,
+        "error": null,
+        "checkedAt": "2026-09-30T06:42:18Z",
+        "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
+      },
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
+      "isDaily": true
+    },
+    {
+      "company": "雀巢 Nestlé",
+      "post": "管培生 / 市场运营",
+      "sector": "快消/零售",
+      "base": "上海/北京",
+      "status": "open",
+      "channel": "雀巢校园招聘官网",
+      "link": "https://www.nestle.com.cn/zhcn/jobs",
+      "apply_limit": "以官网为准",
+      "reason": "全球食品饮料龙头，市场/渠道运营岗，稳定福利好，双非可投。",
+      "addedDate": "2026-08-13",
+      "deadline": "",
+      "linkCheck": {
+        "checkedAt": "2026-09-17T09:42:29Z",
+        "httpStatus": 403,
+        "finalUrl": "https://www.nestle.com.cn/zhcn/jobs",
+        "error": "http_error",
+        "note": "仅检查入口响应和错误页面；不等于逐岗JD、届别、专业及剩余名额均核验。"
+      },
+      "company_size": "",
+      "publishedDate": "",
+      "verificationStatus": "pending_content_review",
+      "fieldAudit": {
+        "checkedAt": "2026-10-27T08:51:38.601Z",
+        "missingFields": [
+          "company_size",
+          "publishedDate",
+          "deadline"
+        ],
+        "note": "字段完整性审计；未知信息留空。"
+      },
+      "verificationNote": "2026-09-27入口复查：浏览器验证页。未确认关闭，保留历史状态，待寻找官方有效入口。",
+      "linkAttempt": {
+        "url": "https://www.nestle.com.cn/zhcn/jobs",
+        "title": "Verifying your browser…",
+        "status": 403,
+        "error": "error_or_challenge",
+        "checkedAt": "2026-09-30T06:42:18Z",
+        "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
+      },
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
+      "isDaily": true
+    },
+    {
+      "company": "亚马逊 Amazon",
+      "post": "运营管培 / 客户体验运营",
+      "sector": "人工智能",
+      "base": "北京/上海/深圳",
+      "status": "open",
+      "channel": "Amazon Student Programs",
+      "link": "https://www.amazon.jobs/en/teams/internships-for-students",
+      "apply_limit": "以官网为准",
+      "reason": "全球科技巨头，运营/项目管理方向，英语好+数据运营对口，薪酬福利行业顶尖。",
+      "addedDate": "2026-08-13",
+      "deadline": "",
+      "linkCheck": {
+        "checkedAt": "2026-09-30T06:42:18Z",
+        "httpStatus": 200,
+        "note": "仅入口响应及标题检查，未登录或提交。"
+      },
+      "company_size": "",
+      "publishedDate": "",
+      "verificationStatus": "pending_content_review",
+      "fieldAudit": {
+        "checkedAt": "2026-10-27T08:51:38.601Z",
+        "missingFields": [
+          "company_size",
+          "publishedDate",
+          "deadline"
+        ],
+        "note": "字段完整性审计；未知信息留空。"
+      },
+      "linkAttempt": {
+        "url": "https://www.amazon.jobs/en/teams/internships-for-students",
+        "title": "Internships for Students",
+        "status": 200,
+        "error": null,
+        "checkedAt": "2026-09-30T06:42:18Z",
+        "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
+      },
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
+      "isDaily": true
+    },
+    {
+      "company": "微软 Microsoft",
+      "post": "MACH 运营 / 商业项目管培",
+      "sector": "人工智能",
+      "base": "北京/上海/苏州",
+      "status": "open",
+      "channel": "Microsoft Students",
+      "link": "https://careers.microsoft.com/students",
+      "apply_limit": "以官网为准",
+      "reason": "顶级科技外企，商业运营/项目方向，工作生活平衡与晋升口碑极好，双非有机会。",
+      "addedDate": "2026-08-13",
+      "deadline": "",
+      "linkCheck": {
+        "checkedAt": "2026-09-30T06:42:18Z",
+        "httpStatus": 200,
+        "note": "仅入口响应及标题检查，未登录或提交。"
+      },
+      "company_size": "",
+      "publishedDate": "",
+      "verificationStatus": "pending_content_review",
+      "fieldAudit": {
+        "checkedAt": "2026-10-27T08:51:38.601Z",
+        "missingFields": [
+          "company_size",
+          "publishedDate",
+          "deadline"
+        ],
+        "note": "字段完整性审计；未知信息留空。"
+      },
+      "linkAttempt": {
+        "url": "https://careers.microsoft.com/students",
+        "title": "Early in profession | Microsoft Careers",
+        "status": 200,
+        "error": null,
+        "checkedAt": "2026-09-30T06:42:18Z",
+        "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
+      },
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
+      "isDaily": true
+    },
     {
       "company": "雅培 Abbott",
       "post": "管培生 / 市场运营",
@@ -42,8 +446,7 @@
         "checkedAt": "2026-09-30T06:42:18Z",
         "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
       },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
-      "isDaily": true
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
     },
     {
       "company": "安克创新 Anker",
@@ -84,8 +487,7 @@
         "checkedAt": "2026-09-30T06:42:18Z",
         "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
       },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
-      "isDaily": true
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
     },
     {
       "company": "SHEIN",
@@ -124,8 +526,7 @@
         "checkedAt": "2026-09-30T06:42:18Z",
         "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
       },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
-      "isDaily": true
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
     },
     {
       "company": "Temu（拼多多海外）",
@@ -164,8 +565,7 @@
         "checkedAt": "2026-09-30T06:42:18Z",
         "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
       },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
-      "isDaily": true
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
     },
     {
       "company": "Insta360 影石",
@@ -207,8 +607,7 @@
         "checkedAt": "2026-09-30T06:42:18Z",
         "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
       },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
-      "isDaily": true
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
     },
     {
       "company": "网易",
@@ -247,8 +646,7 @@
         "checkedAt": "2026-09-30T06:42:18Z",
         "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
       },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
-      "isDaily": true
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
     },
     {
       "company": "携程 Trip.com",
@@ -287,8 +685,7 @@
         "checkedAt": "2026-09-30T06:42:18Z",
         "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
       },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
-      "isDaily": true
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
     },
     {
       "company": "涂鸦智能 Tuya",
@@ -330,8 +727,7 @@
         "checkedAt": "2026-09-30T06:42:18Z",
         "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
       },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
-      "isDaily": true
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
     },
     {
       "company": "平安银行（信用卡中心 / 汽车消费金融中心）",
@@ -369,8 +765,7 @@
         "checkedAt": "2026-09-30T06:42:18Z",
         "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
       },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
-      "isDaily": true
+      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
     },
     {
       "company": "XTransfer",
@@ -411,8 +806,7 @@
       },
       "lastLinkAttemptAt": "2026-09-30T06:42:18Z",
       "previousDeadline": "2026-09-30",
-      "deadlineNote": "历史记录为2026-09-30，但无可追溯发布依据，本次未核实；清空未经证实日期，保留previousDeadline供复查，不代表延期或关闭。",
-      "isDaily": true
+      "deadlineNote": "历史记录为2026-09-30，但无可追溯发布依据，本次未核实；清空未经证实日期，保留previousDeadline供复查，不代表延期或关闭。"
     },
     {
       "company": "科大讯飞 iFLYTEK",
@@ -3810,400 +4204,6 @@
       "linkAttempt": {
         "url": "https://wejob.chinatelecom.com.cn/wt/TELE/web/index",
         "title": "中国电信招聘",
-        "status": 200,
-        "error": null,
-        "checkedAt": "2026-09-30T06:42:18Z",
-        "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
-      },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
-    },
-    {
-      "company": "OPPO",
-      "post": "海外运营 / 用户运营（销售服务类）",
-      "sector": "消费电子出海",
-      "base": "深圳/东莞/西安/海外",
-      "status": "open",
-      "channel": "OPPO 2027届校园招聘官网",
-      "link": "https://careers.oppo.com/university/oppo/campus",
-      "apply_limit": "每人最多申请2个岗位（以官网为准），招满即止",
-      "reason": "27届全球校招进行中；OPPO在拉美/西语区有成熟出海业务，海外/用户运营岗与西语语言+运营背景强匹配，广告投放与信用卡产品运营经验可迁移到市场与用户增长。",
-      "addedDate": "2026-08-15",
-      "deadline": "",
-      "linkCheck": {
-        "checkedAt": "2026-09-30T06:42:18Z",
-        "httpStatus": 200,
-        "note": "仅入口响应及标题检查，未登录或提交。"
-      },
-      "company_size": "大厂",
-      "publishedDate": "",
-      "verificationStatus": "pending_content_review",
-      "fieldAudit": {
-        "checkedAt": "2026-10-27T08:51:38.601Z",
-        "missingFields": [
-          "publishedDate",
-          "deadline"
-        ],
-        "note": "字段完整性审计；未知信息留空。"
-      },
-      "linkAttempt": {
-        "url": "https://careers.oppo.com/university/oppo/campus",
-        "title": "OPPO招聘 - 加入我们 join us",
-        "status": 200,
-        "error": null,
-        "checkedAt": "2026-09-30T06:42:18Z",
-        "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
-      },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
-    },
-    {
-      "company": "石头科技 Roborock",
-      "post": "海外市场运营 / 电商运营",
-      "sector": "消费电子/出海",
-      "base": "北京",
-      "status": "soon",
-      "channel": "官网校招",
-      "link": "https://roborock.zhiye.com",
-      "apply_limit": "以官网为准",
-      "reason": "AWE/CES明星企业，欧洲+拉美扩张，西语区运营需求上升。",
-      "addedDate": "2026-08-13",
-      "deadline": "",
-      "linkCheck": {
-        "checkedAt": "2026-09-30T06:42:18Z",
-        "httpStatus": 200,
-        "note": "仅入口响应及标题检查，未登录或提交。"
-      },
-      "company_size": "",
-      "publishedDate": "",
-      "verificationStatus": "pending_content_review",
-      "fieldAudit": {
-        "checkedAt": "2026-10-27T08:51:38.601Z",
-        "missingFields": [
-          "company_size",
-          "publishedDate",
-          "deadline"
-        ],
-        "note": "字段完整性审计；未知信息留空。"
-      },
-      "linkAttempt": {
-        "url": "https://roborock.zhiye.com",
-        "title": "石头科技招聘",
-        "status": 200,
-        "error": null,
-        "checkedAt": "2026-09-30T06:42:18Z",
-        "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
-      },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
-    },
-    {
-      "company": "科沃斯 Ecovacs",
-      "post": "海外区域运营（欧洲/拉美）",
-      "sector": "消费电子/出海",
-      "base": "苏州",
-      "status": "soon",
-      "channel": "官网校招",
-      "link": "https://ecovacs.zhiye.com",
-      "apply_limit": "一般限报1-2个岗位（以公告为准）",
-      "reason": "扫地机出海头部，多语种区域运营，产品运营实习可迁移，双非友好。",
-      "addedDate": "2026-08-13",
-      "deadline": "",
-      "linkCheck": {
-        "checkedAt": "2026-09-17T09:42:29Z",
-        "httpStatus": 200,
-        "finalUrl": "https://ecovacs.zhiye.com/404?errorpath=%2f",
-        "error": "content_not_found",
-        "note": "仅检查入口响应和错误页面；不等于逐岗JD、届别、专业及剩余名额均核验。"
-      },
-      "company_size": "",
-      "publishedDate": "",
-      "verificationStatus": "pending_content_review",
-      "fieldAudit": {
-        "checkedAt": "2026-10-27T08:51:38.601Z",
-        "missingFields": [
-          "company_size",
-          "publishedDate",
-          "deadline"
-        ],
-        "note": "字段完整性审计；未知信息留空。"
-      },
-      "verificationNote": "2026-09-27入口复查：Not Found。未确认关闭，保留历史状态，待寻找官方有效入口。",
-      "linkAttempt": {
-        "url": "https://ecovacs.zhiye.com",
-        "title": "Not Found",
-        "status": 200,
-        "error": "error_or_challenge",
-        "checkedAt": "2026-09-30T06:42:18Z",
-        "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
-      },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
-    },
-    {
-      "company": "宝洁 P&G",
-      "post": "品牌管理 / 市场运营管培生",
-      "sector": "快消/零售",
-      "base": "广州/上海",
-      "status": "open",
-      "channel": "宝洁校园招聘官网",
-      "link": "https://www.pgcareers.com",
-      "apply_limit": "以官网为准",
-      "reason": "顶级快消管培，不卡专业、看重英语与逻辑，品牌/市场运营与你广告投放经历对口，福利与晋升行业标杆。",
-      "addedDate": "2026-08-13",
-      "deadline": "",
-      "linkCheck": {
-        "checkedAt": "2026-09-30T06:42:18Z",
-        "httpStatus": 200,
-        "note": "仅入口响应及标题检查，未登录或提交。"
-      },
-      "company_size": "",
-      "publishedDate": "",
-      "verificationStatus": "pending_content_review",
-      "fieldAudit": {
-        "checkedAt": "2026-10-27T08:51:38.601Z",
-        "missingFields": [
-          "company_size",
-          "publishedDate",
-          "deadline"
-        ],
-        "note": "字段完整性审计；未知信息留空。"
-      },
-      "linkAttempt": {
-        "url": "https://www.pgcareers.com",
-        "title": "Global Careers at Procter &amp; Gamble | P&amp;G Careers",
-        "status": 200,
-        "error": null,
-        "checkedAt": "2026-09-30T06:42:18Z",
-        "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
-      },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
-    },
-    {
-      "company": "联合利华 Unilever",
-      "post": "UFLP 管培生（市场/客户发展）",
-      "sector": "快消/零售",
-      "base": "上海",
-      "status": "open",
-      "channel": "联合利华校园招聘官网",
-      "link": "https://careers.unilever.com",
-      "apply_limit": "以官网为准",
-      "reason": "UFLP 全球轮岗管培，年薪高、成长快；市场/渠道运营方向，双非有机会，英语好加分。",
-      "addedDate": "2026-08-13",
-      "deadline": "",
-      "linkCheck": {
-        "checkedAt": "2026-09-17T09:42:29Z",
-        "httpStatus": 200,
-        "finalUrl": "https://careers.unilever.com/en",
-        "error": null,
-        "note": "仅检查入口响应和错误页面；不等于逐岗JD、届别、专业及剩余名额均核验。"
-      },
-      "company_size": "",
-      "publishedDate": "",
-      "verificationStatus": "pending_content_review",
-      "fieldAudit": {
-        "checkedAt": "2026-10-27T08:51:38.601Z",
-        "missingFields": [
-          "company_size",
-          "publishedDate",
-          "deadline"
-        ],
-        "note": "字段完整性审计；未知信息留空。"
-      },
-      "linkAttempt": {
-        "url": "https://careers.unilever.com",
-        "error": "request_failed",
-        "checkedAt": "2026-09-30T06:42:18Z",
-        "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
-      },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
-    },
-    {
-      "company": "网易游戏（互娱）",
-      "post": "游戏运营 / 市场 / 用户运营",
-      "sector": "游戏",
-      "base": "广州/杭州/上海",
-      "status": "open",
-      "channel": "网易游戏校园招聘官网",
-      "link": "https://game.campus.163.com",
-      "apply_limit": "以官网为准",
-      "addedDate": "2026-08-17",
-      "deadline": "",
-      "reason": "27届7/21启动，运营/市场/产品类年薪20-28万+房补餐补，福利极好；社区/发行运营方法论通用，广告投放经验可迁移。",
-      "linkCheck": {
-        "checkedAt": "2026-09-30T06:42:18Z",
-        "httpStatus": 200,
-        "note": "仅入口响应及标题检查，未登录或提交。"
-      },
-      "company_size": "",
-      "publishedDate": "",
-      "verificationStatus": "pending_content_review",
-      "fieldAudit": {
-        "checkedAt": "2026-10-27T08:51:38.601Z",
-        "missingFields": [
-          "company_size",
-          "publishedDate",
-          "deadline"
-        ],
-        "note": "字段完整性审计；未知信息留空。"
-      },
-      "linkAttempt": {
-        "url": "https://game.campus.163.com",
-        "title": "网易互娱校招官网",
-        "status": 200,
-        "error": null,
-        "checkedAt": "2026-09-30T06:42:18Z",
-        "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
-      },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
-    },
-    {
-      "company": "中国银行数字资产运营中心",
-      "post": "数据分析岗位",
-      "sector": "金融科技/支付",
-      "company_size": "大厂",
-      "base": "北京",
-      "status": "open",
-      "channel": "中国银行2027全球校园招聘",
-      "link": "https://campus.chinahr.com/pages/2027-boc",
-      "apply_limit": "最多5岗、平行志愿；北京/上海/广东/深圳等境内一级或直属分行可报1-2岗，其他一级机构1岗",
-      "reason": "岗位负责集团数据运营、分析与应用，数字经济硕士和金融产品运营经历高度贴合；建议突出指标体系、用户洞察和业务转化。",
-      "addedDate": "2026-09-04",
-      "deadline": "2026-10-09",
-      "linkCheck": {
-        "checkedAt": "2026-09-30T06:42:18Z",
-        "httpStatus": 200,
-        "note": "仅入口响应及标题检查，未登录或提交。"
-      },
-      "source_url": "https://www.bankofchina.com/aboutboc/bi4/202609/t20260903_25689311.html",
-      "publishedDate": "2026-09-03",
-      "lastVerifiedAt": "2026-09-30T06:42:18Z",
-      "verificationStatus": "announcement_verified",
-      "verificationNote": "本次重新读取官方或高校2027招聘公告，核对岗位方向、要求及投递入口；动态细分JD、剩余名额及专业最终审核未登录确认。",
-      "fieldAudit": {
-        "checkedAt": "2026-10-27T08:51:38.601Z",
-        "missingFields": [],
-        "note": "字段完整性审计；未知信息留空。"
-      },
-      "linkAttempt": {
-        "url": "https://campus.chinahr.com/pages/2027-boc",
-        "title": "",
-        "status": 200,
-        "error": null,
-        "checkedAt": "2026-09-30T06:42:18Z",
-        "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
-      },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
-    },
-    {
-      "company": "雀巢 Nestlé",
-      "post": "管培生 / 市场运营",
-      "sector": "快消/零售",
-      "base": "上海/北京",
-      "status": "open",
-      "channel": "雀巢校园招聘官网",
-      "link": "https://www.nestle.com.cn/zhcn/jobs",
-      "apply_limit": "以官网为准",
-      "reason": "全球食品饮料龙头，市场/渠道运营岗，稳定福利好，双非可投。",
-      "addedDate": "2026-08-13",
-      "deadline": "",
-      "linkCheck": {
-        "checkedAt": "2026-09-17T09:42:29Z",
-        "httpStatus": 403,
-        "finalUrl": "https://www.nestle.com.cn/zhcn/jobs",
-        "error": "http_error",
-        "note": "仅检查入口响应和错误页面；不等于逐岗JD、届别、专业及剩余名额均核验。"
-      },
-      "company_size": "",
-      "publishedDate": "",
-      "verificationStatus": "pending_content_review",
-      "fieldAudit": {
-        "checkedAt": "2026-10-27T08:51:38.601Z",
-        "missingFields": [
-          "company_size",
-          "publishedDate",
-          "deadline"
-        ],
-        "note": "字段完整性审计；未知信息留空。"
-      },
-      "verificationNote": "2026-09-27入口复查：浏览器验证页。未确认关闭，保留历史状态，待寻找官方有效入口。",
-      "linkAttempt": {
-        "url": "https://www.nestle.com.cn/zhcn/jobs",
-        "title": "Verifying your browser…",
-        "status": 403,
-        "error": "error_or_challenge",
-        "checkedAt": "2026-09-30T06:42:18Z",
-        "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
-      },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
-    },
-    {
-      "company": "亚马逊 Amazon",
-      "post": "运营管培 / 客户体验运营",
-      "sector": "人工智能",
-      "base": "北京/上海/深圳",
-      "status": "open",
-      "channel": "Amazon Student Programs",
-      "link": "https://www.amazon.jobs/en/teams/internships-for-students",
-      "apply_limit": "以官网为准",
-      "reason": "全球科技巨头，运营/项目管理方向，英语好+数据运营对口，薪酬福利行业顶尖。",
-      "addedDate": "2026-08-13",
-      "deadline": "",
-      "linkCheck": {
-        "checkedAt": "2026-09-30T06:42:18Z",
-        "httpStatus": 200,
-        "note": "仅入口响应及标题检查，未登录或提交。"
-      },
-      "company_size": "",
-      "publishedDate": "",
-      "verificationStatus": "pending_content_review",
-      "fieldAudit": {
-        "checkedAt": "2026-10-27T08:51:38.601Z",
-        "missingFields": [
-          "company_size",
-          "publishedDate",
-          "deadline"
-        ],
-        "note": "字段完整性审计；未知信息留空。"
-      },
-      "linkAttempt": {
-        "url": "https://www.amazon.jobs/en/teams/internships-for-students",
-        "title": "Internships for Students",
-        "status": 200,
-        "error": null,
-        "checkedAt": "2026-09-30T06:42:18Z",
-        "note": "仅入口GET检查，响应或标题不能证明具体岗位开放。"
-      },
-      "lastLinkAttemptAt": "2026-09-30T06:42:18Z"
-    },
-    {
-      "company": "微软 Microsoft",
-      "post": "MACH 运营 / 商业项目管培",
-      "sector": "人工智能",
-      "base": "北京/上海/苏州",
-      "status": "open",
-      "channel": "Microsoft Students",
-      "link": "https://careers.microsoft.com/students",
-      "apply_limit": "以官网为准",
-      "reason": "顶级科技外企，商业运营/项目方向，工作生活平衡与晋升口碑极好，双非有机会。",
-      "addedDate": "2026-08-13",
-      "deadline": "",
-      "linkCheck": {
-        "checkedAt": "2026-09-30T06:42:18Z",
-        "httpStatus": 200,
-        "note": "仅入口响应及标题检查，未登录或提交。"
-      },
-      "company_size": "",
-      "publishedDate": "",
-      "verificationStatus": "pending_content_review",
-      "fieldAudit": {
-        "checkedAt": "2026-10-27T08:51:38.601Z",
-        "missingFields": [
-          "company_size",
-          "publishedDate",
-          "deadline"
-        ],
-        "note": "字段完整性审计；未知信息留空。"
-      },
-      "linkAttempt": {
-        "url": "https://careers.microsoft.com/students",
-        "title": "Early in profession | Microsoft Careers",
         "status": 200,
         "error": null,
         "checkedAt": "2026-09-30T06:42:18Z",
